@@ -1,135 +1,102 @@
-# Machine Learning & IoT-Based-Complete-Air-pollution-monitoring-and-forecasting-System.
+# 🌍 IoT-Based Air Pollution Monitoring & Forecasting System
 
+An end-to-end solution combining **Internet of Things (IoT)**, **Web Technologies**, and **Machine Learning** to monitor real-time air quality and forecast future pollution trends.
 
-[Link To Live Project](http://airpollution.epizy.com/newpage1.php)
-***
-IOT Based Air Pollution Monitoring &amp; Forecasting System
-## Modules
-1. [Pollution Sensing Device](#IoT)
-2. [AQI Monitoring Website](#website)
-3. [Forecasting using Various ML Techniques](#ml)
+![Project Status](https://img.shields.io/badge/Status-Active-brightgreen)
+![Tech](https://img.shields.io/badge/Stack-IoT%20|%20ML%20|%20Web-blue)
 
-## Functionalities
-***
-![Image text](Screenshots/Website/.jpg)
+## 📖 Overview
+Air pollution is a growing global concern. This project aims to provide a comprehensive system that not only monitors current atmospheric conditions using a custom-built IoT node but also utilizes historical data to predict future Air Quality Index (AQI) levels.
 
-<a name="IoT"></a>
-### IOT based Air Pollution Sensing Device
-![Image text](Screenshots/IoT-Device/device.jpg)
+The system consists of three core modules:
+1.  **IoT Sensing Node:** A hardware device that captures real-time environmental data (PM2.5, PM10, Temperature, Humidity).
+2.  **Web Dashboard:** A centralized platform for data visualization, alerts, and historical reporting.
+3.  **ML Forecasting Engine:** A predictive model that forecasts AQI for the next 24 hours and 7 days.
 
-1. Arduino (Mega 2560)
-2. Pollution Sensors
-3. Paticulate Matter Sensor
-4. BME 280 Sensor
-5. Geological Sensor
-6. Wifi MCU (ESP8266)
-7. Alert bell
-8. Arduino Setup Libraries
+---
 
-#### Details
-1. **Arduino (Mega 2560)** 
-    * ATmega2560 based microcontroller for connecting, processing and operating with differrent sensors. 
-    * Processing the inputs from sensors and provide internal plus external communication.
-2. **Pollution Sensors** 
-    * Various sensors for sensing Pollution.
-3. **Paticulate Matter Sensor**
-    * For sensing suspended particulate matters in air i.e. (PM2.5 and PM10).
-4. **BME 280 Sensor** 
-    * For sensing Temprature, Pressure, Humidity and Altitude.
-5. **Geological Sensor**  
-    * GPS sensor for sensing the location of the device.
-6. **Wifi MCU (ESP8266)** 
-    * Making connection with internet.
-    * Communicating with website.
-    * Sending ensors data to the website.
-7. **Alert Bell** 
-    * For making Alerts Higher AQI levels.
-8. **Arduino Setup Libraries**
-    * Libraries forsettingv up sensors with arduino.
- 
-<a name="website"></a>
-### AQI Monitoring Website
-***
-![Image text](Screenshots/Website/websiteFront.jpg)
-1. Dashboard
-2. Monthly and Daily AQI Monitoring
-3. Daily and Hourly AQI Forecasting 
-4. Pollution history
-5. AQI Alerting and Precaution
+## 🚀 Key Features
 
-#### Details
-1. **Dashboard** 
-    * For watching the continuous report of all the Sensors. 
-      ![Image text](Screenshots/Website/aqiDashboard.jpg)
-2. **Monthly and Daily AQI Monitoring** 
-    * Watching Monthly report of current month AQI.
-    * Watching Hourly report of same day.
-      ![Image text](Screenshots/Website/aqiGraph.jpg)
-3. **Daily and Hourly AQI Forecasting** 
-    * Seeing next 7 day AQI forecast.
-    * Seeing next 24 hours forecast.
-      ![Image text](Screenshots/Website/tempGraph.jpg)
-   
-4. **Pollution history** 
-    * Graphical repersantion of historical data based on selected Month or Day. 
-      ![Image text](Screenshots/Website/monthlyData.jpg)
-5. **AQI Alerting and Precaution**
-    * Provides alert on website whenever AQI level crosses the limit.
-    * Provides consequences and precaution about the AQI levels.
-      ![Image text](Screenshots/Website/webPage2.jpg)
- 
-<a name="ml"></a>
-### Forecasting AQI
-***
-1. Collecting Dataset
-2. Analysing Dataset
-3. Training Models using ML
-4. Forecasting Time-Series data
+### 1. IoT Data Acquisition
+* **Real-time Sensing:** Continuous monitoring of Particulate Matter (PM2.5, PM10).
+* **Environmental Context:** Captures Temperature, Pressure, Humidity, and Altitude via BME280.
+* **Geolocation:** GPS tagging to map pollution hotspots.
+* **Local Alerting:** On-device buzzer for immediate hazardous level warnings.
 
+### 2. Intelligent Web Dashboard
+* **Live Dashboard:** Visualizes sensor readings instantly.
+* **Historical Analysis:** Graphs for monthly, daily, and hourly data trends.
+* **Health Advisories:** Automatic precautions and health warnings based on current AQI zones.
+* **Alert System:** Visual warnings when AQI breaches safety thresholds.
 
-#### Details
-1. **Collecting Dataset** 
-    * Collecting Dataset from the website database of atlest 6 months. 
-      ![Image text](Screenshots/Forecasting/dataset.jpg)
-      
-2. **Analysing Dataset** 
-    * Exploratory data analysis on the dataset.
-    * Wrangling and Preparing the Dataset.
-    * Time-windowing the Dataset for time series data forecasting. 
-      ![Image text](Screenshots/Forecasting/analyseDataset.jpg)
-      
-3. **Training Models using ML** 
-    * Creating various Machine Learning models 
-    * Applying various techniques to fit and forecast the data.
-    * Comparing Various Designed Models. 
-      ![Image text](Screenshots/Forecasting/trainingModel.jpg)
-      
-4. **Forecasting Time-Series data**
-    * Finally using the best model to forecast AQI. 
-      ![Image text](Screenshots/Forecasting/forecastAqi.jpg)
+### 3. Predictive Forecasting (ML)
+* **Time-Series Analysis:** Utilizes historical data windows to understand pollution patterns.
+* **Forecasting:**
+    * Short-term: Next 24 Hours.
+    * Long-term: Next 7 Days.
+* **Comparative Modeling:** Evaluates multiple ML algorithms to ensure the highest accuracy.
 
-## Technologies
-***
-### A list of technologies used within the project:
-**For Setting Up Iot Device**
-* [Arduino](https://example.com): Version 1.3 
-* [C](https://example.com): Version 1.3 
-* [C++](https://example.com): Version 1.3 
+---
 
+## 🛠️ System Architecture & Workflow
 
+1.  **Sensing:** The **Arduino Mega 2560** collects data from the PM sensor, BME280, and GPS.
+2.  **Transmission:** The **ESP8266 (Wi-Fi Module)** processes this data and transmits it via REST API to the web server.
+3.  **Storage:** Data is logged into a **MySQL** database.
+4.  **Processing:**
+    * The **Web Backend (PHP)** fetches data for real-time display.
+    * The **Python ML Engine** retrieves historical datasets, retrains models, and pushes forecast data back to the dashboard.
 
-**For Designing Website**
-* [PHP](https://example.com): Version 1.3 
-* [Javascript](https://example.com): Version 2.34
-* [CSS](https://example.com): Version 1234
-* [BootsTrap](https://example.com): Version 1234
-* [MySQL](https://example.com): Version 1234
-* [phpMyAdmin](https://example.com): Version 1234
-* [Rest API](https://example.com): Version 12.3 
+---
 
+## 🧰 Tech Stack
 
-**For Forecasting**
-* [Python](https://example.com): Version 12.3 
-* [Machine Learning](https://example.com): Version 12.3 
-* [Deep Learning](https://example.com): Version 12.3 
-* [Anaconda](https://example.com): Version 12.3 
+### Hardware (IoT)
+| Component | Function |
+| :--- | :--- |
+| **Microcontroller** | Arduino Mega 2560 (Main Logic) |
+| **Connectivity** | ESP8266 Wi-Fi Module |
+| **Sensors** | PM Sensor (SDS011/PMS5003), BME280 (Env), NEO-6M (GPS) |
+| **Output** | Piezo Buzzer (Alerts) |
+
+### Web Interface
+* **Frontend:** HTML5, CSS3, JavaScript, Bootstrap (Responsive Design)
+* **Backend:** Core PHP
+* **Database:** MySQL (managed via phpMyAdmin)
+* **API:** RESTful architecture for device-to-server communication
+
+### Machine Learning & Data Science
+* **Language:** Python 3.x
+* **Environment:** Anaconda / Jupyter Notebooks
+* **Libraries:**
+    * *Data Processing:* Pandas, NumPy
+    * *Visualization:* Matplotlib, Seaborn
+    * *Modeling:* Scikit-Learn, TensorFlow/Keras (for LSTM/Deep Learning)
+
+---
+
+## 📊 Methodology
+
+### 1. Data Collection & Preprocessing
+Data is gathered from the IoT device over a period of 6+ months. We perform:
+* **Exploratory Data Analysis (EDA):** To identify outliers and trends.
+* **Data Wrangling:** Handling missing values and sensor noise.
+* **Time-Windowing:** Structuring data for supervised learning (e.g., using previous 24h to predict next 1h).
+
+### 2. Model Training
+We implemented and compared several algorithms:
+* Linear Regression (Baseline)
+* Random Forest Regressor
+* LSTM (Long Short-Term Memory) for deep sequence modeling.
+
+---
+
+## 🔮 Future Scope
+* **Mobile Application:** Developing a React Native app for on-the-go monitoring.
+* **Distributed Network:** Connecting multiple IoT nodes to create a city-wide pollution map.
+* **Advanced Gas Sensing:** Adding sensors for CO, NO2, and SO2 for more granular air quality indexes.
+
+---
+
+## 📝 License
+This project is open-source and available under the [MIT License](LICENSE).
